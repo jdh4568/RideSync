@@ -25,6 +25,9 @@ import com.example.ridemate_api_test.feature.invitation.presentation.InvitationR
 import com.example.ridemate_api_test.feature.invitation.presentation.InvitationHomeActions
 import com.example.ridemate_api_test.feature.ride.presentation.RideRoute
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.Column
+import com.example.ridemate_api_test.feature.ride.presentation.RideViewModel
+import com.example.ridemate_api_test.feature.ride.presentation.RideRecordStatus
 
 private enum class AuthenticatedDestination { HOME, GROUPS, GROUP_SELECTION, MEMBER_SELECTION }
 
@@ -39,6 +42,17 @@ fun RideMateApp(container: AppContainer) {
         var destination by rememberSaveable(state.user?.id) { mutableStateOf(AuthenticatedDestination.HOME) }
         val invitationModel: InvitationViewModel = viewModel(factory = container.invitationViewModelFactory)
         val invitations by invitationModel.uiState.collectAsStateWithLifecycle()
+        val rideModel: RideViewModel = viewModel(key = "ride-session-${state.user?.id}", factory = container.rideViewModelFactory)
+        val rideUi by rideModel.uiState.collectAsStateWithLifecycle()
+        LaunchedEffect(rideUi.completion) {
+            rideUi.completion?.let { completed ->
+                if (completed.userId == state.user?.id) {
+                    destination = AuthenticatedDestination.HOME
+                    invitationModel.backHome()
+                    rideModel.consumeCompletion(completed)
+                }
+            }
+        }
         LaunchedEffect(invitations.createdInvitationId) {
             invitations.createdInvitationId?.let { id ->
                 if (container.authRepository.state.value.enteredSession &&
@@ -50,8 +64,8 @@ fun RideMateApp(container: AppContainer) {
         }
         var localModalOpen by remember(state.user?.id, destination) { mutableStateOf(false) }
         val activeRide = invitations.ride
-        if (invitations.rideOpen && activeRide != null) {
-            RideRoute(activeRide, onBackHome = {
+        if (invitations.rideOpen && activeRide != null && rideUi.completion == null) {
+            RideRoute(container, activeRide, rideModel, onBackHome = {
                 invitationModel.backHome()
                 destination = AuthenticatedDestination.HOME
             })
@@ -106,7 +120,10 @@ fun RideMateApp(container: AppContainer) {
                 onStartRide = { open(AuthenticatedDestination.GROUP_SELECTION) },
                 onModalVisibilityChanged = { localModalOpen = it },
                 invitationActions = {
-                    InvitationHomeActions(invitations, invitationModel::reopen, invitationModel::openRide)
+                    Column {
+                        InvitationHomeActions(invitations, invitationModel::reopen, invitationModel::openRide)
+                        RideRecordStatus(rideUi.records, rideModel::retryRecord)
+                    }
                 })
         }
         InvitationRoute(invitations, blockedByOtherModal = localModalOpen || invitations.creating ||

@@ -11,10 +11,14 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         (application as RideMateApplication).container.session.setForeground(true)
+        (application as RideMateApplication).container.rideRepository.setForeground(true)
     }
 
     override fun onStop() {
-        if (!isChangingConfigurations) (application as RideMateApplication).container.session.setForeground(false)
+        if (!isChangingConfigurations) {
+            (application as RideMateApplication).container.rideRepository.setForeground(false)
+            (application as RideMateApplication).container.session.setForeground(false)
+        }
         super.onStop()
     }
 

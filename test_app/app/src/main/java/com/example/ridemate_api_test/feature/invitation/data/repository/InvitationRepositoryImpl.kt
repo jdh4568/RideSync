@@ -31,6 +31,8 @@ class InvitationRepositoryImpl(
     // Session-only tombstones prevent late events/results from restoring ended invitations.
     private val closed = mutableMapOf<String, Long?>()
     private val startedRides = mutableSetOf<Long>()
+    private val startedInvitations = mutableMapOf<Long, String>()
+    private val finishedInvitations = mutableSetOf<String>()
     private val ambiguousRides = mutableSetOf<Long>()
 
     init {
@@ -111,6 +113,8 @@ class InvitationRepositoryImpl(
             memberOrigins.clear()
             closed.clear()
             startedRides.clear()
+            startedInvitations.clear()
+            finishedInvitations.clear()
             ambiguousRides.clear()
             mutableState.value = InvitationRepositoryState(userId = id)
         }
@@ -146,6 +150,7 @@ class InvitationRepositoryImpl(
         }
         startedRides += ride.rideSessionId
         ambiguousRides.remove(ride.rideSessionId)
+        startedInvitations[ride.rideSessionId] = id
         finishInvitation(id, ride.groupId, cancelled = false)
         mutableState.value = state.value.copy(ride = RideDestination(ride.rideSessionId, ride.groupId, role),
             notice = state.value.notice.takeUnless { it == InvitationNotice.START_AMBIGUOUS && ambiguousRides.isEmpty() })
@@ -156,7 +161,7 @@ class InvitationRepositoryImpl(
         val leaders = state.value.leaders.filter { it.groupId == null || it.groupId == ride.groupId }
         val members = state.value.members.filter { it.invitation.groupId == ride.groupId }
         // Include ended/unknown contexts: group ID alone cannot identify which invitation started.
-        val endedContext = closed.values.any { it == null || it == ride.groupId }
+        val endedContext = closed.any { (id, groupId) -> id !in finishedInvitations && (groupId == null || groupId == ride.groupId) }
         val leader = leaders.singleOrNull()?.takeIf { it.groupId == ride.groupId && members.isEmpty() }
         val member = members.singleOrNull()?.takeIf { leaders.isEmpty() && it.choice == true &&
             it.response in setOf(MemberResponse.ACCEPT_SENT, MemberResponse.UNCERTAIN, MemberResponse.SENDING) }
@@ -169,6 +174,12 @@ class InvitationRepositoryImpl(
     }
 
     override suspend fun start(invitationId: String) = performAction(invitationId, start = true)
+    fun clearFinishedRide(rideId: Long) {
+        syncOwner()
+        if (state.value.ride?.rideSessionId != rideId) return
+        startedInvitations[rideId]?.let { finishedInvitations += it }
+        mutableState.value = state.value.copy(ride = null)
+    }
     override suspend fun cancel(invitationId: String) = performAction(invitationId, start = false)
 
     private suspend fun performAction(id: String, start: Boolean) {

@@ -115,6 +115,25 @@ class InvitationContractTest {
         assertEquals(0, api.cancels)
     }
 
+    @Test fun exactCompletedRideClearsReopenButKeepsReplayGuardsAndAllowsNextMemberRide() = scenario {
+        channel.emit(invite())
+        model.respond("member", true)
+        channel.emit(started)
+        repository.clearFinishedRide(99)
+        assertNotNull(model.uiState.value.ride)
+        repository.clearFinishedRide(10)
+        assertNull(model.uiState.value.ride)
+        assertFalse(model.uiState.value.rideOpen)
+        channel.emit(started)
+        channel.emit(invite())
+        assertNull(model.uiState.value.ride)
+        channel.emit(invite("next"))
+        model.respond("next", true)
+        channel.emit(started.replace("10", "11"))
+        assertEquals(11L, model.uiState.value.ride?.rideSessionId)
+        assertEquals(RideRole.MEMBER, model.uiState.value.ride?.role)
+    }
+
     @Test fun startedNotificationWinsOverLateRestFailureWithoutDuplicateNavigation() = scenario {
         readyLeader()
         val gate = CompletableDeferred<Unit>()
