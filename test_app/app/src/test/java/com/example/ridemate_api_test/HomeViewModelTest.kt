@@ -33,7 +33,8 @@ class HomeViewModelTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
         try {
             val repository = Repository(initial)
-            block(repository, HomeViewModel(repository, scope))
+            block(repository, HomeViewModel(repository,
+                com.example.ridemate_api_test.feature.home.domain.repository.HomeRepository { error("Unexpected home request") }, scope))
         } finally { scope.cancel() }
     }
 

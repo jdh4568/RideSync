@@ -39,6 +39,7 @@ import com.example.ridemate_api_test.feature.auth.domain.model.AuthProblem
 import com.example.ridemate_api_test.feature.auth.presentation.login.messageResource
 import com.example.ridemate_api_test.feature.invitation.presentation.InvitationHomeActions
 import com.example.ridemate_api_test.feature.invitation.presentation.InvitationUiState
+import com.example.ridemate_api_test.feature.home.domain.model.HomeProblem
 
 @Composable
 fun HomeScreen(
@@ -48,6 +49,7 @@ fun HomeScreen(
     onRetryConnection: () -> Unit,
     onLogout: () -> Unit,
     invitationActions: @Composable () -> Unit = {},
+    onRetryData: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(R.drawable.login_landscape), null, Modifier.matchParentSize(),
@@ -87,11 +89,31 @@ fun HomeScreen(
                 }
                 invitationActions()
                 Spacer(Modifier.height(34.dp))
-                StatisticsPanel(state.statistics, stack)
-                Spacer(Modifier.height(16.dp))
-                RecentRidesPanel(state.recentRides, stack)
-                Text(stringResource(R.string.home_sample_data), Modifier.fillMaxWidth().padding(top = 10.dp),
-                    color = Color.Black, fontSize = 12.sp, textAlign = TextAlign.Center)
+                if (state.loading) {
+                    Text(stringResource(R.string.home_data_loading), color = Color.Black)
+                    LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 8.dp))
+                }
+                state.dataProblem?.let { problem ->
+                    Panel {
+                        Text(stringResource(when (problem) {
+                            HomeProblem.NETWORK -> R.string.home_data_network_error
+                            HomeProblem.SERVER -> R.string.home_data_server_error
+                            HomeProblem.FORBIDDEN -> R.string.home_data_forbidden
+                            HomeProblem.UNAUTHORIZED -> R.string.home_data_unauthorized
+                            HomeProblem.INVALID_RESPONSE -> R.string.home_data_invalid_response
+                        }), color = MaterialTheme.colorScheme.error)
+                        if (state.statistics != null) Text(stringResource(R.string.home_data_previous))
+                        TextButton(onClick = onRetryData, enabled = !state.loading) {
+                            Text(stringResource(R.string.home_data_retry))
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                }
+                state.statistics?.let {
+                    StatisticsPanel(it, stack)
+                    Spacer(Modifier.height(16.dp))
+                    RecentRidesPanel(state.recentRides, stack)
+                }
                 SessionControls(state.connectionStatus, state.connectionProblem, onRetryConnection, onLogout)
             }
         }
@@ -189,19 +211,21 @@ private fun RecentRidesPanel(rides: List<HomeRecentRide>, stack: Boolean) {
         Spacer(Modifier.height(14.dp))
         if (rides.isEmpty()) Text(stringResource(R.string.home_no_recent_rides), color = HomeDesign.SecondaryText)
         rides.forEach { ride ->
+            val distance = ride.distance?.let { stringResource(R.string.home_distance, it) }
+                ?: stringResource(R.string.home_record_unsaved)
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 if (stack) {
                     Column(Modifier.padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(ride.groupName, fontSize = 18.sp, color = Color.Black)
                         Text(ride.date, fontSize = 12.sp, color = HomeDesign.SecondaryText)
-                        Text(stringResource(R.string.home_distance, ride.distance), fontSize = 14.sp, color = Color.Black)
+                        Text(distance, fontSize = 14.sp, color = Color.Black)
                     }
                 } else {
                     Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(ride.groupName, Modifier.weight(1f), fontSize = 18.sp, color = Color.Black)
                         Text(ride.date, fontSize = 12.sp, color = HomeDesign.SecondaryText)
-                        Text(stringResource(R.string.home_distance, ride.distance), Modifier.weight(1f),
+                        Text(distance, Modifier.weight(1f),
                             fontSize = 14.sp, color = Color.Black, textAlign = TextAlign.End)
                     }
                 }
@@ -247,7 +271,11 @@ private fun SessionControls(
 @Composable
 private fun HomePreview() {
     // Sample connection state only; no repository, login, or WebSocket in Preview.
-    var state by remember { mutableStateOf(HomeUiState(connectionStatus = HomeConnectionStatus.CONNECTED)) }
+    var state by remember { mutableStateOf(HomeUiState(
+        statistics = HomeStatistics("50.2", "28.5", 23, "2026.09.20"),
+        recentRides = listOf(HomeRecentRide("A그룹", "2026.09.20", "24.3"),
+            HomeRecentRide("B그룹", "2026.09.19", null), HomeRecentRide("C그룹", "2026.09.18", "25.5")),
+        connectionStatus = HomeConnectionStatus.CONNECTED)) }
     HomeTheme {
         HomeScreen(state, { state = state.copy(notice = it) },
             { state = state.copy(notice = null) }, {}, {},

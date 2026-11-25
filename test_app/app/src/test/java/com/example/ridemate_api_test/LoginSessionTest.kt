@@ -261,7 +261,8 @@ class LoginSessionTest {
     }
 
     @Test fun homeUsesTheSameSessionThroughReconnectAndOfflineLogout() = scenario {
-        val home = HomeViewModel(AuthRepositoryImpl(session), scope)
+        val home = HomeViewModel(AuthRepositoryImpl(session),
+            com.example.ridemate_api_test.feature.home.domain.repository.HomeRepository { error("Unexpected home request") }, scope)
         start()
         assertFalse(session.state.value.enteredSession)
         assertNull(home.uiState.value.connectionStatus)

@@ -72,7 +72,9 @@ class AppContainer(context: Context) {
         }
     }
     val loginViewModelFactory = viewModelFactory { initializer { LoginViewModel(authRepository) } }
-    val homeViewModelFactory = viewModelFactory { initializer { HomeViewModel(authRepository) } }
+    private val homeRepository = com.example.ridemate_api_test.feature.home.data.repository.HomeRepositoryImpl(
+        com.example.ridemate_api_test.feature.home.data.remote.HttpHomeApi(client, endpoint), session)
+    val homeViewModelFactory = viewModelFactory { initializer { HomeViewModel(authRepository, homeRepository) } }
     val rideViewModelFactory = viewModelFactory { initializer { RideViewModel(repository = rideRepository) } }
     val invitationViewModelFactory = viewModelFactory {
         initializer { InvitationViewModel(authRepository, repository = invitationRepository) }

@@ -21,6 +21,10 @@ fun HomeRoute(
 ) {
     val model: HomeViewModel = viewModel(factory = container.homeViewModelFactory)
     val state by model.uiState.collectAsStateWithLifecycle()
+    DisposableEffect(model) {
+        model.enter()
+        onDispose { model.leave() }
+    }
     LaunchedEffect(state.notice) { onModalVisibilityChanged(state.notice != null) }
     DisposableEffect(Unit) { onDispose { onModalVisibilityChanged(false) } }
     val activity = LocalActivity.current
@@ -45,7 +49,7 @@ fun HomeRoute(
                     else -> model.showNotice(notice)
                 }
             }
-        }, model::dismissNotice, model::retryConnection, model::logout, invitationActions)
+        }, model::dismissNotice, model::retryConnection, model::logout, invitationActions, model::retryData)
         GroupJoinRequestsRoute(container, visible = state.notice == HomeNotice.NOTIFICATIONS,
             onDismiss = model::dismissNotice)
     }
