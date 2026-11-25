@@ -4,6 +4,7 @@ import com.example.ridemate_api_test.feature.ride.domain.model.RideSignal
 import com.example.ridemate_api_test.feature.ride.domain.model.RideRuntime
 import com.example.ridemate_api_test.feature.ride.domain.model.RideOwner
 import com.example.ridemate_api_test.feature.ride.domain.model.RideRecordEntry
+import com.example.ridemate_api_test.feature.ride.presentation.follower.FollowerRideUiState
 
 /** Unconnected data stays unknown; production defaults never contain design samples. */
 data class RideUiState(
@@ -19,4 +20,5 @@ data class RideUiState(
     val runtime: RideRuntime? = null,
     val records: List<RideRecordEntry> = emptyList(),
     val completion: RideOwner? = null,
+    val follower: FollowerRideUiState = FollowerRideUiState(),
 )

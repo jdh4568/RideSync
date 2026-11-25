@@ -11,6 +11,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import java.time.Instant
 
 /** App-owned runtime. All commands and callbacks are serialized on the main scope. */
 class RideRepositoryImpl(
@@ -23,6 +24,7 @@ class RideRepositoryImpl(
     private val ownerIsCurrent: (RideOwner) -> Boolean = { true },
     private val retryDelays: List<Long> = listOf(1_000, 2_000, 4_000),
     private val onFinished: (RideOwner) -> Unit = {},
+    private val receivedAt: () -> Instant = Instant::now,
 ) : RideRepository {
     private val mutableState = MutableStateFlow(RideRuntime())
     override val state = mutableState.asStateFlow()
@@ -151,8 +153,18 @@ class RideRepositoryImpl(
                 retryInfo()
             }
             is RideSocketEvent.Text -> when (val message = parseRideMessage(event.text)) {
-                is RideMessage.Signal -> if (state.value.owner?.destination?.role == RideRole.MEMBER)
-                    mutableState.update { it.copy(lastSignal = message.value) }
+                is RideMessage.Signal -> if (state.value.owner?.destination?.role == RideRole.MEMBER) {
+                    val signal = RideSignal.entries.firstOrNull { it.name == message.value.signal }
+                    if (signal != null) {
+                        val at = receivedAt()
+                        val elapsed = now()
+                        mutableState.update {
+                            val receipt = RideSignalReceipt((it.recentSignals.firstOrNull()?.sequence ?: 0) + 1,
+                                signal, at, elapsed)
+                            it.copy(lastSignal = message.value, recentSignals = (listOf(receipt) + it.recentSignals).take(5))
+                        }
+                    }
+                }
                 is RideMessage.Finished -> if (message.rideId == state.value.owner?.destination?.rideSessionId)
                     state.value.owner?.let(::confirmFinished)
                 is RideMessage.Error -> when (message.code) {
@@ -214,7 +226,7 @@ class RideRepositoryImpl(
         infoJob = null
         mutableState.update { it.copy(finished = true, finishBusy = false, finishUncertain = false,
             finishProblem = null, infoLoading = false, connection = RideConnection.IDLE,
-            metrics = measurement.metrics, socketProblem = null) }
+            metrics = measurement.metrics, socketProblem = null, lastSignal = null, recentSignals = emptyList()) }
         if (records.value.none { it.owner == owner }) {
             val record = runCatching { RideRecord.from(finalMetrics) }.getOrNull()
             mutableRecords.update { it + RideRecordEntry(owner, record,

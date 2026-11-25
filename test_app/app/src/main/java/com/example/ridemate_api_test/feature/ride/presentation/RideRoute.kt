@@ -49,15 +49,19 @@ fun RideRoute(container: AppContainer, destination: RideDestination, model: Ride
                 requestLocation()
         }
     }
-    DisposableEffect(model, owner, view) {
+    DisposableEffect(model, owner, view, userId, destination) {
         val previous = view.keepScreenOn
         view.keepScreenOn = true
+        model.setRideScreenActive(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) model.refreshLocation()
-            if (event == Lifecycle.Event.ON_STOP) model.clearTransientFeedback()
+            if (event == Lifecycle.Event.ON_RESUME) {
+                model.setRideScreenActive(true)
+                model.refreshLocation()
+            }
+            if (event == Lifecycle.Event.ON_STOP) model.setRideScreenActive(false)
         }
         owner.lifecycle.addObserver(observer)
-        onDispose { owner.lifecycle.removeObserver(observer); view.keepScreenOn = previous; model.clearTransientFeedback() }
+        onDispose { owner.lifecycle.removeObserver(observer); view.keepScreenOn = previous; model.setRideScreenActive(false) }
     }
     val statusActions = RideStatusActions(model::retryInfo, model::retryConnection, requestLocation,
         { context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) },
@@ -66,7 +70,8 @@ fun RideRoute(container: AppContainer, destination: RideDestination, model: Ride
         when (destination.role) {
             RideRole.LEADER -> LeaderRideScreen(state, model::onSignalPressed, model::requestFinish,
                 model::dismissFinish, model::confirmFinish, statusActions)
-            RideRole.MEMBER -> FollowerRideScreen(state, statusActions)
+            RideRole.MEMBER -> FollowerRideScreen(state, statusActions,
+                model::toggleFollowerVoice, model::toggleFollowerVibration)
         }
     }
 }

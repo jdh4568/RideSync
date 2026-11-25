@@ -11,6 +11,7 @@ import kotlinx.coroutines.*
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
+import java.time.Instant
 
 class RideRuntimeContractTest {
     private class Session : AuthenticatedSession {
@@ -49,6 +50,7 @@ class RideRuntimeContractTest {
         val socket = Socket()
         val locations = Locations()
         var clock = 0L
+        var wallClock = Instant.parse("2026-11-25T00:32:00Z")
         var gets = 0
         var api: suspend () -> RideInfo = { RideInfo("실제 그룹", 2) }
         var authenticated = true
@@ -66,7 +68,7 @@ class RideRuntimeContractTest {
                 puts += rideId to record; recordApi(rideId, record)
             }
         }, session, socket, locations, scope, now = { clock }, retryDelays = retries,
-            ownerIsCurrent = { authenticated }, onFinished = { completed++; afterFinish(it) })
+            ownerIsCurrent = { authenticated }, onFinished = { completed++; afterFinish(it) }, receivedAt = { wallClock })
         val model = RideViewModel(testScope = scope, now = { clock }, repository = repository)
         fun start(role: RideRole = RideRole.LEADER) {
             repository.setForeground(true)
@@ -74,6 +76,7 @@ class RideRuntimeContractTest {
             socket.links.last().callback(RideSocketEvent.Open)
         }
         fun text(text: String) = socket.links.last().callback(RideSocketEvent.Text(text))
+        fun signal(signal: String) = text("""{"type":"RIDE_SIGNAL","senderId":1,"signal":"$signal"}""")
         fun fix(at: Long, meters: Double) {
             clock = at
             locations.fixes.last()(RideLocationFix(0.0, meters / 111194.9266, at, 2.0, 5.0))
@@ -125,6 +128,112 @@ class RideRuntimeContractTest {
         assertTrue(repository.state.value.finished)
         assertTrue(socket.links.last().cancelled)
         assertFalse(model.uiState.value.finishEnabled)
+    }
+
+    @Test fun followerKeepsFiveReceiptsIncludingRepeatedSignalsAndUsesArrivalOrderEvenIfWallClockChanges() = scenario {
+        start(RideRole.MEMBER)
+        model.setRideScreenActive(true)
+        val sent = listOf("LEFT", "RIGHT", "STOP", "SLOW", "ROAD_HAZARD", "STOP", "STOP")
+        sent.forEachIndexed { index, kind ->
+            clock = index * 10L
+            if (index == 6) wallClock = wallClock.minusSeconds(120)
+            signal(kind)
+        }
+        val history = repository.state.value.recentSignals
+        assertEquals(listOf(7L, 6L, 5L, 4L, 3L), history.map { it.sequence })
+        assertEquals(sent.takeLast(5).reversed(), history.map { it.signal.name })
+        assertEquals(listOf(60L, 50L, 40L, 30L, 20L), history.map { it.elapsedMillis })
+        assertEquals(wallClock, history.first().receivedAt)
+        assertTrue(history.first().receivedAt < history[1].receivedAt)
+        assertEquals(history.map { it.signal }, model.uiState.value.follower.recentSignals.map { it.signal })
+        assertEquals(history.map { it.receivedAt }, model.uiState.value.follower.recentSignals.map { it.receivedAt })
+        assertTrue(model.uiState.value.follower.signalHighlighted)
+        assertTrue(socket.sent.isEmpty())
+        assertEquals(0, finishes)
+    }
+
+    @Test fun followerDisplaysAllEightKindsButIgnoresLeaderChangeAndMalformedMessages() = scenario {
+        start(RideRole.MEMBER)
+        model.setRideScreenActive(true)
+        for (kind in RideSignal.entries) {
+            signal(kind.name)
+            assertEquals(kind, model.uiState.value.follower.recentSignals.first().signal)
+        }
+        val before = repository.state.value
+        for (invalid in listOf(
+            """{"type":"RIDE_SIGNAL","senderId":1,"signal":"LEADER_CHANGE"}""",
+            """{"type":"RIDE_SIGNAL","senderId":1,"signal":"UNKNOWN"}""",
+            """{"type":"RIDE_SIGNAL","senderId":0,"signal":"LEFT"}""",
+            """{"type":"RIDE_SIGNAL","senderId":"1","signal":"LEFT"}""", "{")) text(invalid)
+        assertEquals(before, repository.state.value)
+        repository.bind(owner)
+        signal("LEFT") // Leader cannot acquire follower display history.
+        assertTrue(repository.state.value.recentSignals.isEmpty())
+    }
+
+    @Test fun newReceiveImmediatelyReplacesEvenSameSignalAndRestartsItsPhase() = scenario {
+        start(RideRole.MEMBER)
+        model.setRideScreenActive(true)
+        signal("LEFT")
+        assertTrue(model.uiState.value.follower.signalHighlighted)
+        clock = 350
+        withTimeout(2000) { while (model.uiState.value.follower.signalHighlighted) delay(10) }
+        signal("STOP")
+        assertEquals(RideSignal.STOP, model.uiState.value.follower.recentSignals.first().signal)
+        assertTrue(model.uiState.value.follower.signalHighlighted)
+        clock = 650
+        withTimeout(2000) { while (model.uiState.value.follower.signalHighlighted) delay(10) }
+        signal("STOP")
+        assertEquals(3L, repository.state.value.recentSignals.first().sequence)
+        assertTrue(model.uiState.value.follower.signalHighlighted)
+        clock = 2450
+        withTimeout(2000) { while (model.uiState.value.follower.signalHighlighted) delay(10) }
+        assertEquals(RideSignal.STOP, model.uiState.value.follower.recentSignals.first().signal)
+    }
+
+    @Test fun followerScreenExitBackgroundReconnectFinishAndOwnerChangeRespectHistoryAndEffectLifetime() = scenario {
+        start(RideRole.MEMBER)
+        model.setRideScreenActive(true)
+        signal("LEFT")
+        assertTrue(model.uiState.value.follower.signalHighlighted)
+        model.setRideScreenActive(false)
+        assertFalse(model.uiState.value.follower.signalHighlighted)
+        signal("STOP") // Main is still foreground: keep history without effects.
+        assertEquals(2, model.uiState.value.follower.recentSignals.size)
+        assertFalse(model.uiState.value.follower.signalHighlighted)
+        model.setRideScreenActive(true)
+        assertFalse(model.uiState.value.follower.signalHighlighted)
+        signal("RIGHT")
+        assertTrue(model.uiState.value.follower.signalHighlighted)
+        val old = socket.links.last()
+        repository.setForeground(false)
+        assertFalse(model.uiState.value.follower.signalHighlighted)
+        old.callback(RideSocketEvent.Text("""{"type":"RIDE_SIGNAL","senderId":1,"signal":"SLOW"}"""))
+        repository.setForeground(true)
+        socket.links.last().callback(RideSocketEvent.Open)
+        assertEquals(3, repository.state.value.recentSignals.size)
+        assertFalse(model.uiState.value.follower.signalHighlighted)
+        signal("SLOW")
+        assertTrue(model.uiState.value.follower.signalHighlighted)
+        socket.links.last().callback(RideSocketEvent.Closed(1000))
+        assertFalse(repository.state.value.finished)
+        assertEquals(4, repository.state.value.recentSignals.size)
+        repository.retryConnection()
+        socket.links.last().callback(RideSocketEvent.Open)
+        text("""{"type":"RIDE_FINISHED","rideSessionId":10}""")
+        assertFalse(model.uiState.value.follower.signalHighlighted)
+        assertTrue(model.uiState.value.follower.recentSignals.isEmpty())
+        assertTrue(repository.state.value.recentSignals.isEmpty())
+        assertEquals(1, puts.size)
+        val finishedLink = socket.links.last()
+        repository.bind(owner.copy(destination = RideDestination(11, 2, RideRole.MEMBER)))
+        finishedLink.callback(RideSocketEvent.Text("""{"type":"RIDE_SIGNAL","senderId":1,"signal":"LEFT"}"""))
+        assertTrue(repository.state.value.recentSignals.isEmpty())
+        signal("LEFT")
+        assertEquals(1L, repository.state.value.recentSignals.first().sequence)
+        repository.bind(null)
+        assertTrue(model.uiState.value.follower.recentSignals.isEmpty())
+        assertFalse(model.uiState.value.follower.signalHighlighted)
     }
 
     @Test fun backgroundStopsResourcesAndResumePreservesTotalsWithoutBridgingAndRejectsOldCallbacks() = scenario {
