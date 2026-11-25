@@ -183,6 +183,8 @@ Response
 
 **GET `/api/v1/users/me/home`**
 
+구현 완료: 2026-11-25. JWT 인증이 필요하다. 검증 결과는 [HOME_API_VERIFICATION.md](HOME_API_VERIFICATION.md)를 참고한다.
+
 Response
 
 ```json
@@ -220,6 +222,11 @@ Response
 - 마지막 주행일은 가장 최근에 시작한 완료된 라이딩의 `started_at`을 기준으로 한다.
 - 최근 라이딩은 최신순으로 최대 3개를 반환한다.
 - 주행 기록이 없으면 통계 숫자는 0, 마지막 주행일은 null, 최근 라이딩은 빈 배열을 반환한다.
+- 기록 저장 전의 `distance`·`average_speed` NULL은 각각 합계·평균 계산에서 제외한다. 저장된 속도 0은 평균 계산에 포함한다. 집계할 값이 없으면 해당 통계는 0이다.
+- 개인 기록 미저장 상태라도 FINISHED 참여 행은 총 횟수·마지막 주행일·최근 목록에 포함한다. 최근 목록의 미저장 `distance`·`averageSpeed`는 null로 반환한다.
+- 집계 평균 속도는 소수 둘째 자리까지 반올림(HALF_UP)한다. 거리는 km, 속도는 km/h이다.
+- 날짜와 시각은 Asia/Seoul 기준이다. 최근 목록은 `started_at` 내림차순이며 같은 시작 시각이면 세션 ID 내림차순이다.
+- 조회 시점에 저장된 정보를 반환한다. 이후 저장된 개인 기록은 다음 GET 요청에서 반영되며 실시간 갱신은 제공하지 않는다.
 
 ---
 
