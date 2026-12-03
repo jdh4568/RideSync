@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="1920" height="1080" fill="white"/>
+<text x='80' y='104' font-family='Malgun Gothic, sans-serif' font-size='52' font-weight='700' text-anchor='start' fill='#172B45'>RideSync 앱 ↔ 서버 통신 구조</text>
+<text x='82' y='155' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='start' fill='#607089'>요청·응답은 REST API로, 실시간 초대와 수신호는 WebSocket으로 전달합니다.</text>
+<rect x='60' y='235' width='320' height='700' fill='#EAF1FE'/>
+<rect x='1540' y='235' width='320' height='700' fill='#E8F5F2'/>
+<rect x='164' y='340' width='112' height='168' fill='#FFFFFF'/>
+<rect x='179' y='358' width='82' height='116' fill='#C9DAFB'/>
+<rect x='202' y='484' width='36' height='5' fill='#2964CA'/>
+<rect x='1628' y='350' width='144' height='56' fill='#FFFFFF'/>
+<rect x='1628' y='418' width='144' height='56' fill='#FFFFFF'/>
+<rect x='1645' y='371' width='10' height='10' fill='#00877E'/>
+<rect x='1645' y='439' width='10' height='10' fill='#00877E'/>
+<text x='220' y='586' font-family='Malgun Gothic, sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='#172B45'>RideSync 앱</text>
+<text x='220' y='630' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='400' text-anchor='middle' fill='#2964CA'>Android</text>
+<text x='220' y='708' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='400' text-anchor='middle' fill='#607089'>선두 · 후미 사용자</text>
+<text x='220' y='750' font-family='Malgun Gothic, sans-serif' font-size='23' font-weight='400' text-anchor='middle' fill='#607089'>화면 표시 · GPS 계산</text>
+<text x='1700' y='586' font-family='Malgun Gothic, sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='#172B45'>RideSync 서버</text>
+<text x='1700' y='630' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='400' text-anchor='middle' fill='#00877E'>Spring Boot</text>
+<text x='1700' y='708' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='400' text-anchor='middle' fill='#607089'>인증 · 상태 관리</text>
+<text x='1700' y='750' font-family='Malgun Gothic, sans-serif' font-size='23' font-weight='400' text-anchor='middle' fill='#607089'>메시지 중계 · 기록 저장</text>
+<rect x='430' y='235' width='1060' height='155' fill='#F3F7FE'/>
+<text x='458' y='272' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#2964CA'>REST API</text>
+<text x='1350' y='271' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='middle' fill='#607089'>앱 → 서버</text>
+<text x='960' y='310' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>로그인·회원가입 정보 / 그룹 조회·생성·가입 처리 요청</text>
+<text x='960' y='349' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>초대 생성·시작·취소·종료 요청 / 최종 거리·평균 속도</text>
+<path d='M 395 372 H 1525 M 1509 363 L 1525 372 L 1509 381' fill='none' stroke='#2964CA' stroke-width='4'/>
+<rect x='430' y='415' width='1060' height='155' fill='#F3F7FE'/>
+<text x='458' y='452' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#2964CA'>REST API</text>
+<text x='1350' y='451' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='middle' fill='#607089'>서버 → 앱</text>
+<text x='960' y='490' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>인증 토큰(JWT)·사용자 정보 / 그룹·멤버·접속 상태</text>
+<text x='960' y='529' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>참여 인원·주행 정보 / 개인 통계·최근 기록 / 처리 결과</text>
+<path d='M 1525 552 H 395 M 411 543 L 395 552 L 411 561' fill='none' stroke='#2964CA' stroke-width='4'/>
+<rect x='430' y='595' width='1060' height='155' fill='#F0F9F6'/>
+<text x='458' y='632' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#00877E'>WebSocket</text>
+<text x='1350' y='631' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='middle' fill='#607089'>앱 → 서버</text>
+<text x='960' y='670' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>라이딩 초대 수락·거절</text>
+<text x='960' y='709' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>선두의 실시간 수신호 (좌회전·정지·감속 등)</text>
+<path d='M 395 732 H 1525 M 1509 723 L 1525 732 L 1509 741' fill='none' stroke='#00877E' stroke-width='4'/>
+<rect x='430' y='775' width='1060' height='155' fill='#F0F9F6'/>
+<text x='458' y='812' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#00877E'>WebSocket</text>
+<text x='1350' y='811' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='middle' fill='#607089'>서버 → 앱</text>
+<text x='960' y='850' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>초대·참여 현황 / 라이딩 시작·초대 취소 알림</text>
+<text x='960' y='889' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#172B45'>후미에게 수신호 전달 / 참여자에게 라이딩 종료 알림</text>
+<path d='M 1525 912 H 395 M 411 903 L 395 912 L 411 921' fill='none' stroke='#00877E' stroke-width='4'/>
+<text x='960' y='1005' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='400' text-anchor='middle' fill='#607089'>GPS는 앱에서 계산하며, 종료 후 최종 주행 거리(km)와 평균 속도(km/h)를 서버에 저장합니다.</text>
+</svg>
