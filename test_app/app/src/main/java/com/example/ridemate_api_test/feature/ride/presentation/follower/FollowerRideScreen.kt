@@ -71,8 +71,6 @@ fun FollowerRideScreen(
                     SettingTile(R.drawable.follower_vibration, R.string.ride_vibration,
                         state.follower.vibrationEnabled, settingsEnabled, onToggleVibration, Modifier.weight(1f))
                 }
-                Text(stringResource(R.string.ride_feedback_demo_notice), fontSize = 11.sp, lineHeight = 15.sp,
-                    color = FollowerDesign.Secondary, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
             Metrics(state)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -132,23 +130,25 @@ private fun LatestSignal(latest: FollowerSignalUi?, highlighted: Boolean) {
 @Composable
 private fun RecentSignals(signals: List<FollowerSignalUi>) {
     Panel {
-        Column(Modifier.fillMaxWidth().heightIn(min = 265.dp).padding(horizontal = 28.dp, vertical = 20.dp),
+        Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.ride_recent_signals), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-            if (signals.isEmpty()) {
-                Box(Modifier.fillMaxWidth().heightIn(min = 170.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().heightIn(min = 120.dp), contentAlignment = Alignment.Center) {
+                if (signals.isEmpty()) {
                     Text(stringResource(R.string.ride_recent_signals_empty), color = FollowerDesign.Secondary,
                         textAlign = TextAlign.Center, fontSize = 15.sp)
-                }
-            } else signals.take(5).forEach { item ->
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(stringResource(item.signal.rideSignalLabel()), modifier = Modifier.weight(1f),
-                            fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
-                        Text(signalTime(item.receivedAt), fontSize = 15.sp, color = FollowerDesign.Secondary)
+                } else Column(Modifier.align(Alignment.TopStart), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    signals.take(3).forEach { item ->
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(stringResource(item.signal.rideSignalLabel()), modifier = Modifier.weight(1f),
+                                    fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+                                Text(signalTime(item.receivedAt), fontSize = 15.sp, color = FollowerDesign.Secondary)
+                            }
+                            HorizontalDivider(color = Color(0xFFCCCCCC))
+                        }
                     }
-                    HorizontalDivider(color = Color(0xFFCCCCCC))
                 }
             }
         }
@@ -216,8 +216,7 @@ private fun signalTime(instant: Instant): String = DateTimeFormatter.ofPattern("
 @Preview(name = "Follower ride", showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 private fun FollowerRidePreview() {
-    val signals = listOf(RideSignal.ROAD_HAZARD, RideSignal.STOP, RideSignal.SLOW,
-        RideSignal.CURVE_CAUTION, RideSignal.ROAD_HAZARD)
+    val signals = listOf(RideSignal.ROAD_HAZARD, RideSignal.STOP, RideSignal.SLOW)
     HomeTheme {
         FollowerRideScreen(RideUiState(groupName = "테스트 그룹1", participantCount = 5,
             speedKmh = 15.0, distanceKm = 6.3, previewOnly = true,

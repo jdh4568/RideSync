@@ -161,7 +161,7 @@ class RideRepositoryImpl(
                         mutableState.update {
                             val receipt = RideSignalReceipt((it.recentSignals.firstOrNull()?.sequence ?: 0) + 1,
                                 signal, at, elapsed)
-                            it.copy(lastSignal = message.value, recentSignals = (listOf(receipt) + it.recentSignals).take(5))
+                            it.copy(lastSignal = message.value, recentSignals = (listOf(receipt) + it.recentSignals).take(3))
                         }
                     }
                 }

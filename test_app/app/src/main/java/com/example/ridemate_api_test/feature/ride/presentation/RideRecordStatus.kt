@@ -16,7 +16,7 @@ import com.example.ridemate_api_test.core.designsystem.theme.HomeTheme
 /** Session-only status. Each device reports only its own PUT result. */
 @Composable
 fun RideRecordStatus(entries: List<RideRecordEntry>, onRetry: (Long) -> Unit) {
-    entries.forEach { entry -> key(entry.owner) {
+    entries.filter { it.phase != RideRecordPhase.SAVED }.forEach { entry -> key(entry.owner) {
         Surface(shape = RoundedCornerShape(10.dp), tonalElevation = 1.dp,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

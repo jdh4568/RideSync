@@ -33,8 +33,10 @@ fun InvitationRoute(state: InvitationUiState, blockedByOtherModal: Boolean, onHi
 @Composable
 fun InvitationHomeActions(state: InvitationUiState, onReopen: () -> Unit, onOpenRide: () -> Unit) {
     Column {
-        TextButton(onClick = onReopen, enabled = state.hasInvitations) {
-            Text(stringResource(R.string.invitation_reopen))
+        if (state.hasInvitations) {
+            TextButton(onClick = onReopen) {
+                Text(stringResource(R.string.invitation_reopen))
+            }
         }
         if (state.ride != null) {
             TextButton(onClick = onOpenRide) { Text(stringResource(R.string.ride_reopen)) }

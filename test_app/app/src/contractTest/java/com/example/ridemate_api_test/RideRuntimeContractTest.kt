@@ -130,7 +130,7 @@ class RideRuntimeContractTest {
         assertFalse(model.uiState.value.finishEnabled)
     }
 
-    @Test fun followerKeepsFiveReceiptsIncludingRepeatedSignalsAndUsesArrivalOrderEvenIfWallClockChanges() = scenario {
+    @Test fun followerKeepsThreeReceiptsIncludingRepeatedSignalsAndUsesArrivalOrderEvenIfWallClockChanges() = scenario {
         start(RideRole.MEMBER)
         model.setRideScreenActive(true)
         val sent = listOf("LEFT", "RIGHT", "STOP", "SLOW", "ROAD_HAZARD", "STOP", "STOP")
@@ -140,9 +140,9 @@ class RideRuntimeContractTest {
             signal(kind)
         }
         val history = repository.state.value.recentSignals
-        assertEquals(listOf(7L, 6L, 5L, 4L, 3L), history.map { it.sequence })
-        assertEquals(sent.takeLast(5).reversed(), history.map { it.signal.name })
-        assertEquals(listOf(60L, 50L, 40L, 30L, 20L), history.map { it.elapsedMillis })
+        assertEquals(listOf(7L, 6L, 5L), history.map { it.sequence })
+        assertEquals(sent.takeLast(3).reversed(), history.map { it.signal.name })
+        assertEquals(listOf(60L, 50L, 40L), history.map { it.elapsedMillis })
         assertEquals(wallClock, history.first().receivedAt)
         assertTrue(history.first().receivedAt < history[1].receivedAt)
         assertEquals(history.map { it.signal }, model.uiState.value.follower.recentSignals.map { it.signal })
@@ -217,7 +217,7 @@ class RideRuntimeContractTest {
         assertTrue(model.uiState.value.follower.signalHighlighted)
         socket.links.last().callback(RideSocketEvent.Closed(1000))
         assertFalse(repository.state.value.finished)
-        assertEquals(4, repository.state.value.recentSignals.size)
+        assertEquals(3, repository.state.value.recentSignals.size)
         repository.retryConnection()
         socket.links.last().callback(RideSocketEvent.Open)
         text("""{"type":"RIDE_FINISHED","rideSessionId":10}""")

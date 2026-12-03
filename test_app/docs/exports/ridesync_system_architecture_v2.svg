@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="1920" height="1080" fill="white"/>
+<text x='65' y='91' font-family='Malgun Gothic, sans-serif' font-size='48' font-weight='700' text-anchor='start' fill='#182C47'>전체 시스템 구조</text>
+<text x='68' y='137' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='400' text-anchor='start' fill='#66758A'>앱의 설계 구조 · 서버의 요청 처리와 실시간 상태 관리 · 데이터 저장</text>
+<rect x='60' y='190' width='430' height='810' rx='24' fill='#EDF3FE'/>
+<rect x='720' y='190' width='640' height='810' rx='24' fill='#EDF6F3'/>
+<rect x='1550' y='190' width='310' height='810' rx='24' fill='#F1F3F7'/>
+<text x='275' y='253' font-family='Malgun Gothic, sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='#182C47'>Android 앱</text>
+<text x='1040' y='253' font-family='Malgun Gothic, sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='#182C47'>Spring Boot 서버</text>
+<text x='1705' y='253' font-family='Malgun Gothic, sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='#182C47'>MySQL</text>
+<rect x='85' y='295' width='380' height='115' rx='16' fill='#FFFFFF'/>
+<text x='275' y='335' font-family='Malgun Gothic, sans-serif' font-size='23' font-weight='400' text-anchor='middle' fill='#66758A'>프로젝트 구성</text>
+<text x='275' y='380' font-family='Malgun Gothic, sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='#3264C8'>feature-first</text>
+<text x='275' y='479' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='#3264C8'>MVVM + Repository</text>
+<rect x='95' y='510' width='360' height='83' rx='14' fill='#FFFFFF'/>
+<text x='275' y='560' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='#182C47'>UI · Jetpack Compose</text>
+<path d='M 275 603 V 630 M 268 620 L 275 630 L 282 620' fill='none' stroke='#3264C8' stroke-width='3'/>
+<rect x='95' y='640' width='360' height='83' rx='14' fill='#FFFFFF'/>
+<text x='275' y='692' font-family='Malgun Gothic, sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='#182C47'>ViewModel</text>
+<path d='M 275 733 V 760 M 268 750 L 275 760 L 282 750' fill='none' stroke='#3264C8' stroke-width='3'/>
+<rect x='95' y='770' width='360' height='83' rx='14' fill='#FFFFFF'/>
+<text x='275' y='822' font-family='Malgun Gothic, sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='#182C47'>Repository</text>
+<path d='M 275 863 V 890 M 268 880 L 275 890 L 282 880' fill='none' stroke='#3264C8' stroke-width='3'/>
+<text x='275' y='939' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='#3264C8'>API / WebSocket</text>
+<text x='750' y='306' font-family='Malgun Gothic, sans-serif' font-size='23' font-weight='700' text-anchor='start' fill='#137C73'>프로젝트 구성</text>
+<rect x='750' y='330' width='173' height='70' rx='12' fill='#FFFFFF'/>
+<rect x='950' y='330' width='157' height='70' rx='12' fill='#FFFFFF'/>
+<rect x='1134' y='330' width='196' height='70' rx='12' fill='#FFFFFF'/>
+<text x='836' y='376' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#182C47'>Controller</text>
+<text x='1028' y='376' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#182C47'>Service</text>
+<text x='1232' y='376' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#182C47'>Repository</text>
+<path d='M 927 365 H 945 M 930 356 L 945 365 L 930 374' fill='none' stroke='#137C73' stroke-width='2' stroke-linejoin='round'/>
+<path d='M 1111 365 H 1129 M 1114 356 L 1129 365 L 1114 374' fill='none' stroke='#137C73' stroke-width='2' stroke-linejoin='round'/>
+<path d='M 1028 410 V 491 M 1021 481 L 1028 491 L 1035 481 M 1021 420 L 1028 410 L 1035 420' fill='none' stroke='#137C73' stroke-width='3'/>
+<text x='1048' y='459' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='400' text-anchor='start' fill='#66758A'>상태 변경 · 알림 연계</text>
+<rect x='745' y='510' width='590' height='457' rx='18' fill='#FFFFFF'/>
+<rect x='745' y='510' width='590' height='65' rx='18' fill='#D7EEE6'/>
+<text x='1040' y='552' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='#137C73'>WebSocket · 실시간 상태 관리</text>
+<text x='1040' y='613' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='400' text-anchor='middle' fill='#66758A'>서버 메모리 · ConcurrentHashMap</text>
+<rect x='765' y='635' width='550' height='76' rx='12' fill='#F3F8F6'/>
+<text x='785' y='665' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#182C47'>로그인 연결 Map</text>
+<text x='785' y='699' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='400' text-anchor='start' fill='#66758A'>연결 ID → 사용자 · 소켓 · 만료 시각</text>
+<rect x='765' y='724' width='550' height='76' rx='12' fill='#F3F8F6'/>
+<text x='785' y='754' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#182C47'>주행 연결 Map</text>
+<text x='785' y='788' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='400' text-anchor='start' fill='#66758A'>연결 ID → 주행 · 사용자 · 역할 · 소켓</text>
+<rect x='765' y='813' width='550' height='76' rx='12' fill='#F3F8F6'/>
+<text x='785' y='843' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#182C47'>라이딩 초대 Map</text>
+<text x='785' y='877' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='400' text-anchor='start' fill='#66758A'>초대 ID → 초대 정보 · 참여 현황</text>
+<text x='1040' y='939' font-family='Malgun Gothic, sans-serif' font-size='23' font-weight='700' text-anchor='middle' fill='#137C73'>초대·상태 알림 / 실시간 수신호 중계</text>
+<path d='M 505 365 H 735 M 720 356 L 735 365 L 720 374 M 520 356 L 505 365 L 520 374' fill='none' stroke='#3264C8' stroke-width='4' stroke-linejoin='round'/>
+<text x='620' y='320' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='#3264C8'>REST API</text>
+<text x='620' y='352' font-family='Malgun Gothic, sans-serif' font-size='21' font-weight='400' text-anchor='middle' fill='#66758A'>요청 · 응답</text>
+<path d='M 470 810 H 735 M 720 801 L 735 810 L 720 819 M 485 801 L 470 810 L 485 819' fill='none' stroke='#BD6C16' stroke-width='5' stroke-linejoin='round'/>
+<text x='610' y='764' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#BD6C16'>WebSocket</text>
+<text x='610' y='797' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='middle' fill='#66758A'>실시간 메시지</text>
+<path d='M 1337 365 H 1535 M 1520 356 L 1535 365 L 1520 374 M 1352 356 L 1337 365 L 1352 374' fill='none' stroke='#66758A' stroke-width='4' stroke-linejoin='round'/>
+<text x='1440' y='319' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#182C47'>JPA</text>
+<text x='1440' y='352' font-family='Malgun Gothic, sans-serif' font-size='21' font-weight='400' text-anchor='middle' fill='#66758A'>조회 · 저장</text>
+<rect x='1570' y='295' width='270' height='120' rx='14' fill='#FFFFFF'/>
+<text x='1584' y='329' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='700' text-anchor='start' fill='#182C47'>USER</text>
+<text x='1584' y='368' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>ID, 로그인 ID,</text>
+<text x='1584' y='398' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>비밀번호 해시, 닉네임</text>
+<rect x='1570' y='432' width='270' height='120' rx='14' fill='#FFFFFF'/>
+<text x='1584' y='466' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='700' text-anchor='start' fill='#182C47'>RIDING_GROUP</text>
+<text x='1584' y='505' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>ID, 그룹명, 설명,</text>
+<text x='1584' y='535' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>정원, 그룹장 ID</text>
+<rect x='1570' y='569' width='270' height='120' rx='14' fill='#FFFFFF'/>
+<text x='1584' y='603' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='700' text-anchor='start' fill='#182C47'>GROUP_MEMBER</text>
+<text x='1584' y='642' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>그룹 ID, 사용자 ID,</text>
+<text x='1584' y='672' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>역할, 가입 상태</text>
+<rect x='1570' y='706' width='270' height='120' rx='14' fill='#FFFFFF'/>
+<text x='1584' y='740' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='700' text-anchor='start' fill='#182C47'>RIDE_SESSION</text>
+<text x='1584' y='779' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>ID, 그룹 ID, 리더 ID,</text>
+<text x='1584' y='809' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>상태, 시작·종료 시각</text>
+<rect x='1570' y='843' width='270' height='120' rx='14' fill='#FFFFFF'/>
+<text x='1584' y='877' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='700' text-anchor='start' fill='#182C47'>RIDE_SESSION_MEMBER</text>
+<text x='1584' y='916' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>주행 ID, 사용자 ID,</text>
+<text x='1584' y='946' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='start' fill='#66758A'>역할, 거리, 평균 속도</text>
+<text x='960' y='1042' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='400' text-anchor='middle' fill='#66758A'>초대 상태는 REST와 WebSocket 처리에서 함께 갱신하며, 수신호는 저장하지 않고 중계합니다.</text>
+</svg>

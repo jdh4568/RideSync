@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="1920" height="1080" fill="white"/>
+<text x='70' y='107' font-family='Malgun Gothic, sans-serif' font-size='52' font-weight='700' text-anchor='start' fill='#182C47'>전체 시스템 구조</text>
+<text x='73' y='159' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='start' fill='#64748B'>앱에서 신호를 보내고, 서버가 참여자에게 전달하며, DB에 주행 기록을 저장합니다.</text>
+<rect x='60' y='225' width='560' height='655' rx='22' fill='#EDF3FE'/>
+<rect x='900' y='225' width='480' height='655' rx='22' fill='#EEF5F4'/>
+<rect x='1580' y='225' width='280' height='655' rx='22' fill='#F1F3F7'/>
+<text x='340' y='303' font-family='Malgun Gothic, sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='#182C47'>Android 앱</text>
+<text x='340' y='345' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='400' text-anchor='middle' fill='#3264C8'>Kotlin · Jetpack Compose</text>
+<text x='1140' y='303' font-family='Malgun Gothic, sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='#182C47'>백엔드 서버</text>
+<text x='1140' y='345' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='400' text-anchor='middle' fill='#178477'>Spring Boot</text>
+<text x='1720' y='297' font-family='Malgun Gothic, sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='#182C47'>데이터베이스</text>
+<text x='1720' y='347' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='400' text-anchor='middle' fill='#64748B'>MySQL</text>
+<rect x='95' y='425' width='490' height='145' rx='16' fill='#FFFFFF'/>
+<rect x='95' y='640' width='490' height='145' rx='16' fill='#FFFFFF'/>
+<text x='340' y='476' font-family='Malgun Gothic, sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='#182C47'>선두 사용자</text>
+<text x='340' y='523' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='400' text-anchor='middle' fill='#64748B'>수신호 선택 · 전송</text>
+<text x='340' y='692' font-family='Malgun Gothic, sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='#182C47'>후미 사용자</text>
+<text x='340' y='739' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='400' text-anchor='middle' fill='#64748B'>수신호 수신 · 화면 표시</text>
+<rect x='935' y='425' width='410' height='360' rx='16' fill='#FFFFFF'/>
+<text x='1140' y='476' font-family='Malgun Gothic, sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='#182C47'>인증 · 그룹 · 라이딩 관리</text>
+<rect x='963' y='530' width='354' height='105' rx='16' fill='#FFF0D9'/>
+<text x='1140' y='586' font-family='Malgun Gothic, sans-serif' font-size='29' font-weight='700' text-anchor='middle' fill='#D97919'>실시간 수신호 중계</text>
+<text x='1140' y='705' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='400' text-anchor='middle' fill='#64748B'>접속 상태 · 초대 현황 관리</text>
+<path d='M 636 373 H 884 M 869 364 L 884 373 L 869 382 M 651 364 L 636 373 L 651 382' fill='none' stroke='#3264C8' stroke-width='4' stroke-linejoin='round'/>
+<text x='760' y='337' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#3264C8'>REST API</text>
+<text x='760' y='364' font-family='Malgun Gothic, sans-serif' font-size='20' font-weight='400' text-anchor='middle' fill='#64748B'>요청 · 응답</text>
+<path d='M 590 491 H 920 M 905 482 L 920 491 L 905 500' fill='none' stroke='#D97919' stroke-width='6' stroke-linejoin='round'/>
+<text x='750' y='465' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#D97919'>① 수신호 전송</text>
+<path d='M 920 706 H 590 M 605 697 L 590 706 L 605 715' fill='none' stroke='#D97919' stroke-width='6' stroke-linejoin='round'/>
+<text x='750' y='676' font-family='Malgun Gothic, sans-serif' font-size='25' font-weight='700' text-anchor='middle' fill='#D97919'>② 수신호 전달</text>
+<text x='750' y='770' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='#D97919'>WebSocket</text>
+<path d='M 1397 580 H 1563 M 1548 571 L 1563 580 L 1548 589 M 1412 571 L 1397 580 L 1412 589' fill='none' stroke='#64748B' stroke-width='4' stroke-linejoin='round'/>
+<text x='1480' y='551' font-family='Malgun Gothic, sans-serif' font-size='23' font-weight='400' text-anchor='middle' fill='#64748B'>조회 · 저장</text>
+<text x='1720' y='474' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='#182C47'>사용자 계정</text>
+<text x='1720' y='554' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='#182C47'>그룹 · 멤버</text>
+<text x='1720' y='634' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='#182C47'>라이딩 정보</text>
+<text x='1720' y='714' font-family='Malgun Gothic, sans-serif' font-size='27' font-weight='700' text-anchor='middle' fill='#182C47'>개인 주행 기록</text>
+<text x='340' y='842' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='400' text-anchor='middle' fill='#3264C8'>GPS 기반 속도 · 거리 계산</text>
+<text x='1140' y='842' font-family='Malgun Gothic, sans-serif' font-size='22' font-weight='400' text-anchor='middle' fill='#178477'>JWT 인증 · REST API · WebSocket</text>
+<rect x='60' y='916' width='1800' height='104' rx='16' fill='#F8FAFC'/>
+<text x='93' y='964' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#182C47'>앱 설계</text>
+<text x='230' y='964' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='400' text-anchor='start' fill='#64748B'>기능별 분리(feature-first)  ·  MVVM + Repository</text>
+<text x='1105' y='964' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='700' text-anchor='start' fill='#182C47'>기록 저장</text>
+<text x='1243' y='964' font-family='Malgun Gothic, sans-serif' font-size='24' font-weight='400' text-anchor='start' fill='#64748B'>종료 후 최종 거리 · 평균 속도 전송</text>
+</svg>
